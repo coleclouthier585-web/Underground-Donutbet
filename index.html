@@ -1,0 +1,1289 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Underground Donut Bet</title>
+  <style>
+:root{
+  --bg:#0b0f1a;
+  --panel:#111827;
+  --panel2:#0f172a;
+  --border:#243047;
+  --text:#e5e7eb;
+  --muted:#94a3b8;
+  --accent:#f59e0b;
+  --accent2:#22c55e;
+  --danger:#ef4444;
+  --shadow: 0 18px 40px rgba(0,0,0,.45);
+  --radius:16px;
+}
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(1200px 800px at 20% 10%, rgba(245,158,11,.14), transparent 55%),
+              radial-gradient(1200px 800px at 80% 20%, rgba(34,197,94,.10), transparent 55%),
+              var(--bg);
+  color:var(--text);
+}
+.topbar{
+  position:sticky; top:0;
+  z-index:10;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 20px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  backdrop-filter: blur(10px);
+  background: rgba(11,15,26,.78);
+}
+.brand{ display:flex; gap:12px; align-items:center; }
+.logo{
+  width:44px; height:44px; border-radius:14px;
+  display:grid; place-items:center;
+  background: linear-gradient(135deg, rgba(245,158,11,.25), rgba(34,197,94,.12));
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow: var(--shadow);
+  font-size:22px;
+}
+.title{ font-weight:800; font-size:18px; letter-spacing:.2px; }
+.subtitle{ color:var(--muted); font-size:12px; margin-top:2px; }
+.userbox{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
+.pill{
+  display:flex; gap:8px; align-items:center;
+  padding:8px 10px;
+  border-radius:999px;
+  background: rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  font-size:13px;
+}
+.muted{ color:var(--muted); }
+.small{ font-size:12px; }
+.btn{
+  cursor:pointer;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+  color:var(--text);
+  padding:10px 12px;
+  font-weight:700;
+  transition: transform .06s ease, background .15s ease, border-color .15s ease;
+}
+.btn:hover{ background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.16); }
+.btn:active{ transform: translateY(1px); }
+.btn.primary{
+  background: linear-gradient(135deg, rgba(245,158,11,.92), rgba(245,158,11,.65));
+  border-color: rgba(245,158,11,.35);
+  color:#111827;
+}
+.btn.primary:hover{ background: linear-gradient(135deg, rgba(245,158,11,1), rgba(245,158,11,.75)); }
+.btn.ghost{ background: transparent; }
+.layout{
+  max-width: 1180px;
+  margin: 18px auto 40px;
+  padding: 0 18px;
+  display:grid;
+  grid-template-columns: 1.05fr 1.35fr;
+  gap:16px;
+}
+@media (max-width: 980px){
+  .layout{ grid-template-columns: 1fr; }
+}
+.card{
+  background: linear-gradient(180deg, rgba(17,24,39,.90), rgba(15,23,42,.88));
+  border:1px solid rgba(255,255,255,.08);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding:16px;
+}
+.notice{
+  margin: 10px 0 14px;
+  padding: 12px 12px;
+  border-radius: 14px;
+  background: rgba(245,158,11,.10);
+  border: 1px solid rgba(245,158,11,.22);
+  color: #fde68a;
+}
+.wallet-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:14px;
+}
+@media (max-width: 760px){
+  .wallet-grid{ grid-template-columns: 1fr; }
+}
+.wallet-panel{
+  background: rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius: 14px;
+  padding: 12px;
+}
+.codebox{
+  padding: 10px 12px;
+  margin: 10px 0 12px;
+  background: rgba(0,0,0,.25);
+  border: 1px dashed rgba(255,255,255,.18);
+  border-radius: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  color: #e2e8f0;
+}
+.form{ display:flex; flex-direction:column; gap:10px; }
+label{ display:flex; flex-direction:column; gap:6px; font-weight:700; font-size:13px; }
+input, select{
+  border-radius: 12px;
+  border:1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.18);
+  color: var(--text);
+  padding: 10px 10px;
+  outline:none;
+}
+input:focus, select:focus{
+  border-color: rgba(245,158,11,.40);
+  box-shadow: 0 0 0 3px rgba(245,158,11,.14);
+}
+.wallet-footer{ display:flex; gap:10px; margin-top: 12px; flex-wrap:wrap; }
+.tabs{
+  display:flex; gap:8px; flex-wrap:wrap;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+.tab{
+  padding: 10px 12px;
+  border-radius: 999px;
+  border:1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+  color: var(--text);
+  font-weight:800;
+  cursor:pointer;
+}
+.tab.active{
+  background: rgba(245,158,11,.14);
+  border-color: rgba(245,158,11,.30);
+}
+.tabpane{ display:none; }
+.tabpane.show{ display:block; }
+.game-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom: 10px;
+}
+.game-controls{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.inline{ display:flex; gap:8px; align-items:center; flex-direction:row; }
+.inline input, .inline select{ width: 140px; }
+.mines-grid{
+  display:grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap:10px;
+  margin-top: 12px;
+}
+.tile{
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  border:1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+  display:grid; place-items:center;
+  font-size: 18px;
+  cursor:pointer;
+  user-select:none;
+}
+.tile:hover{ background: rgba(255,255,255,.06); }
+.tile.revealed{ cursor:default; }
+.tile.safe{
+  background: rgba(34,197,94,.12);
+  border-color: rgba(34,197,94,.28);
+}
+.tile.mine{
+  background: rgba(239,68,68,.12);
+  border-color: rgba(239,68,68,.28);
+}
+.mines-footer{ display:flex; gap:10px; flex-wrap:wrap; margin-top: 12px; }
+.crash-stage{
+  margin-top: 14px;
+  border-radius: 18px;
+  border:1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.18);
+  padding: 18px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height: 180px;
+}
+.crash-mult{ font-weight: 900; font-size: 54px; letter-spacing: .5px; }
+.bj-table{ margin-top: 12px; display:flex; flex-direction:column; gap:12px; }
+.bj-row{
+  display:grid;
+  grid-template-columns: 80px 1fr 70px;
+  gap:12px;
+  align-items:center;
+  padding: 12px;
+  border-radius: 14px;
+  border:1px solid rgba(255,255,255,.08);
+  background: rgba(255,255,255,.03);
+}
+.bj-label{ color: var(--muted); font-weight: 900; }
+.bj-total{ text-align:right; font-weight: 900; }
+.bj-cards{ display:flex; gap:8px; flex-wrap:wrap; }
+.cardchip{
+  border-radius: 12px;
+  padding: 8px 10px;
+  border:1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+  font-weight: 800;
+}
+.bj-result{
+  padding: 12px;
+  border-radius: 14px;
+  border:1px solid rgba(255,255,255,.08);
+  background: rgba(0,0,0,.18);
+  font-weight: 900;
+}
+.tablewrap{
+  overflow:auto;
+  border-radius: 14px;
+  border:1px solid rgba(255,255,255,.08);
+  background: rgba(0,0,0,.15);
+}
+.table{
+  width:100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+.table th, .table td{
+  padding: 10px 10px;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  font-size: 13px;
+}
+.table th{
+  text-align:left;
+  color: var(--muted);
+  font-weight: 900;
+  background: rgba(255,255,255,.02);
+}
+.modal-backdrop{
+  position:fixed; inset:0;
+  background: rgba(0,0,0,.60);
+  z-index: 50;
+}
+.modal{
+  position:fixed;
+  z-index: 60;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, calc(100vw - 26px));
+  background: linear-gradient(180deg, rgba(17,24,39,.98), rgba(15,23,42,.98));
+  border:1px solid rgba(255,255,255,.10);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  overflow:hidden;
+}
+.modal-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.modal-body{ padding: 14px; }
+.iconbtn{
+  cursor:pointer;
+  border:none;
+  background: transparent;
+  color: var(--text);
+  font-size: 18px;
+}
+.hidden{ display:none !important; }
+.admin-bar{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom: 10px; }
+.admin-bar input{ flex: 1; min-width: 220px; }
+  
+.btn.discord{
+  border-color: rgba(88,101,242,.35);
+  background: rgba(88,101,242,.14);
+}
+.btn.discord:hover{
+  border-color: rgba(88,101,242,.55);
+  background: rgba(88,101,242,.18);
+}
+
+  
+a.link{
+  color: #c7d2fe;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(199,210,254,.35);
+}
+a.link:hover{ border-bottom-color: rgba(199,210,254,.75); }
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🍩</div>
+      <div class="brand-text">
+        <div class="title">Underground Donut Bet</div>
+        <div class="subtitle">Manual deposits & withdrawals • demo gameplay • <a class="link" href="https://discord.gg/hugP86haqm" target="_blank" rel="noopener noreferrer">Discord</a></div>
+      </div>
+    </div>
+
+    <div class="userbox">
+      <div class="pill">
+        <span class="muted">IGN</span>
+        <span id="ignDisplay">—</span>
+      </div>
+      <div class="pill">
+        <span class="muted">Balance</span>
+        <span id="balanceDisplay">$0</span>
+      </div>
+      <button class="btn" id="openAccountBtn">Account</button>
+      <button class="btn ghost" id="openAdminBtn">Admin</button>
+    
+      <a class="btn discord" href="https://discord.gg/hugP86haqm" target="_blank" rel="noopener noreferrer">Join Discord</a>
+</div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2>Wallet</h2>
+
+      <div class="notice">
+        <strong>Manual processing:</strong> Deposits and withdrawals are <em>not automated</em>.
+        They may be instant or take up to <strong>1 hour</strong>.
+      </div>
+
+      <div class="wallet-grid">
+        <div class="wallet-panel">
+          <h3>Deposit</h3>
+          <p class="muted">
+            To deposit, send payment in-game using:
+          </p>
+          <div class="codebox">/pay <strong>.dollaman7583</strong> &lt;amount&gt;</div>
+
+          <form id="depositForm" class="form">
+            <label>
+              Amount
+              <input type="number" id="depositAmount" min="1" step="1" placeholder="e.g. 500" required />
+            </label>
+            <label>
+              Note (optional)
+              <input type="text" id="depositNote" placeholder="e.g. for tonight's session" maxlength="80" />
+            </label>
+            <button class="btn primary" type="submit">Submit Deposit Request</button>
+          </form>
+        </div>
+
+        <div class="wallet-panel">
+          <h3>Withdraw</h3>
+          <p class="muted">
+            Withdrawals are reviewed manually. Enter your details below.
+          </p>
+
+          <form id="withdrawForm" class="form">
+            <label>
+              In-game name (must match your account)
+              <input type="text" id="withdrawIgn" placeholder="Your IGN" maxlength="24" required />
+            </label>
+            <label>
+              Amount
+              <input type="number" id="withdrawAmount" min="1" step="1" placeholder="e.g. 250" required />
+            </label>
+            <label>
+              Note (optional)
+              <input type="text" id="withdrawNote" placeholder="e.g. cashout" maxlength="80" />
+            </label>
+            <button class="btn primary" type="submit">Submit Withdrawal Request</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="wallet-footer">
+        <button class="btn ghost" id="testCreditsBtn">Add Test Credits (+$1000)</button>
+        <button class="btn ghost" id="viewRequestsBtn">View My Requests</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="tabs">
+        <button class="tab active" data-tab="mines">Mines</button>
+        <button class="tab" data-tab="crash">Crash</button>
+        <button class="tab" data-tab="blackjack">Blackjack</button>
+      </div>
+
+      <div class="tabpane show" id="tab-mines">
+        <div class="game-head">
+          <h2>Mines</h2>
+          <div class="game-controls">
+            <label class="inline">
+              Bet
+              <input type="number" id="minesBet" min="1" step="1" value="50" />
+            </label>
+            <label class="inline">
+              Mines
+              <select id="minesCount">
+                <option value="3">3</option>
+                <option value="5" selected>5</option>
+                <option value="8">8</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <button class="btn primary" id="minesStartBtn">Start</button>
+            <button class="btn" id="minesCashoutBtn" disabled>Cashout</button>
+          </div>
+        </div>
+
+        <div class="muted small" id="minesStatus">Start a round, then click tiles to reveal.</div>
+        <div class="mines-grid" id="minesGrid"></div>
+        <div class="mines-footer">
+          <div class="pill"><span class="muted">Reveals</span> <span id="minesReveals">0</span></div>
+          <div class="pill"><span class="muted">Multiplier</span> <span id="minesMult">1.00×</span></div>
+          <div class="pill"><span class="muted">Potential</span> <span id="minesPotential">$0</span></div>
+        </div>
+      </div>
+
+      <div class="tabpane" id="tab-crash">
+        <div class="game-head">
+          <h2>Crash</h2>
+          <div class="game-controls">
+            <label class="inline">
+              Bet
+              <input type="number" id="crashBet" min="1" step="1" value="50" />
+            </label>
+            <label class="inline">
+              Auto cashout (optional)
+              <input type="number" id="crashAuto" min="1.01" step="0.01" value="2.00" />
+            </label>
+            <button class="btn primary" id="crashStartBtn">Start</button>
+            <button class="btn" id="crashCashoutBtn" disabled>Cashout</button>
+          </div>
+        </div>
+
+        <div class="crash-stage">
+          <div class="crash-mult" id="crashMult">1.00×</div>
+          <div class="muted small" id="crashStatus">Start a round and cash out before it crashes.</div>
+        </div>
+      </div>
+
+      <div class="tabpane" id="tab-blackjack">
+        <div class="game-head">
+          <h2>Blackjack</h2>
+          <div class="game-controls">
+            <label class="inline">
+              Bet
+              <input type="number" id="bjBet" min="1" step="1" value="50" />
+            </label>
+            <button class="btn primary" id="bjDealBtn">Deal</button>
+            <button class="btn" id="bjHitBtn" disabled>Hit</button>
+            <button class="btn" id="bjStandBtn" disabled>Stand</button>
+          </div>
+        </div>
+
+        <div class="bj-table">
+          <div class="bj-row">
+            <div class="bj-label">Dealer</div>
+            <div class="bj-cards" id="bjDealerCards"></div>
+            <div class="bj-total" id="bjDealerTotal">—</div>
+          </div>
+
+          <div class="bj-row">
+            <div class="bj-label">You</div>
+            <div class="bj-cards" id="bjPlayerCards"></div>
+            <div class="bj-total" id="bjPlayerTotal">—</div>
+          </div>
+
+          <div class="bj-result" id="bjResult">—</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop"></div>
+
+  <div class="modal hidden" id="accountModal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3>Account Setup</h3>
+      <button class="iconbtn" data-close="accountModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="muted">Enter your in-game name (required). This will be used for deposits/withdrawals.</p>
+      <form id="accountForm" class="form">
+        <label>
+          In-game name (IGN)
+          <input type="text" id="accountIgn" maxlength="24" placeholder="e.g. DonutBandit" required />
+        </label>
+        <button class="btn primary" type="submit">Save Account</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="requestsModal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3>My Requests</h3>
+      <button class="iconbtn" data-close="requestsModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="tablewrap">
+        <table class="table" id="myRequestsTable">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="muted small">Requests are stored locally on this device (demo).</p>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="adminModal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3>Admin Panel</h3>
+      <button class="iconbtn" data-close="adminModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="adminLocked">
+        <p class="muted">Enter admin PIN to view requests.</p>
+        <form id="adminPinForm" class="form">
+          <label>
+            Admin PIN
+            <input type="password" id="adminPin" placeholder="PIN" required />
+          </label>
+          <button class="btn primary" type="submit">Unlock</button>
+        </form>
+        <p class="muted small">Default PIN is <code>1871</code> (change it in the file).</p>
+      </div>
+
+      <div id="adminUnlocked" class="hidden">
+        <div class="admin-bar">
+          <input type="text" id="adminSearch" placeholder="Search by IGN / note / status..." />
+          <select id="adminFilter">
+            <option value="all" selected>All</option>
+            <option value="deposit">Deposits</option>
+            <option value="withdraw">Withdrawals</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <button class="btn" id="adminExportBtn">Export JSON</button>
+        </div>
+
+        <div class="tablewrap">
+          <table class="table" id="adminTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Type</th>
+                <th>IGN</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Note</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <p class="muted small">
+          This panel is for manually confirming deposits hit your account and manually fulfilling withdrawals.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+/* =========================
+   Underground Donut Bet
+   Single-file front-end demo (localStorage)
+   ========================= */
+const ADMIN_PIN = "1871"; // change me
+
+const LS_KEYS = {
+  account: "udb_account_v1",
+  wallet: "udb_wallet_v1",
+  requests: "udb_requests_v1",
+};
+
+function nowISO() { return new Date().toISOString(); }
+function fmtMoney(n) { return `$${Math.max(0, Math.floor(Number(n) || 0)).toLocaleString()}`; }
+function uid() { return Math.random().toString(16).slice(2) + "-" + Date.now().toString(16); }
+
+function loadJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+function saveJSON(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+let account = loadJSON(LS_KEYS.account, { ign: "" });
+let wallet = loadJSON(LS_KEYS.wallet, { balance: 0 });
+let requests = loadJSON(LS_KEYS.requests, []);
+
+const ignDisplay = document.getElementById("ignDisplay");
+const balanceDisplay = document.getElementById("balanceDisplay");
+
+const openAccountBtn = document.getElementById("openAccountBtn");
+const openAdminBtn = document.getElementById("openAdminBtn");
+
+const modalBackdrop = document.getElementById("modalBackdrop");
+const accountModal = document.getElementById("accountModal");
+const requestsModal = document.getElementById("requestsModal");
+const adminModal = document.getElementById("adminModal");
+
+const accountForm = document.getElementById("accountForm");
+const accountIgn = document.getElementById("accountIgn");
+
+const depositForm = document.getElementById("depositForm");
+const depositAmount = document.getElementById("depositAmount");
+const depositNote = document.getElementById("depositNote");
+
+const withdrawForm = document.getElementById("withdrawForm");
+const withdrawIgn = document.getElementById("withdrawIgn");
+const withdrawAmount = document.getElementById("withdrawAmount");
+const withdrawNote = document.getElementById("withdrawNote");
+
+const testCreditsBtn = document.getElementById("testCreditsBtn");
+const viewRequestsBtn = document.getElementById("viewRequestsBtn");
+
+const myRequestsTable = document.querySelector("#myRequestsTable tbody");
+
+const adminLocked = document.getElementById("adminLocked");
+const adminUnlocked = document.getElementById("adminUnlocked");
+const adminPinForm = document.getElementById("adminPinForm");
+const adminPin = document.getElementById("adminPin");
+const adminTableBody = document.querySelector("#adminTable tbody");
+const adminSearch = document.getElementById("adminSearch");
+const adminFilter = document.getElementById("adminFilter");
+const adminExportBtn = document.getElementById("adminExportBtn");
+
+// Tabs
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const tab = btn.dataset.tab;
+    document.querySelectorAll(".tabpane").forEach(p => p.classList.remove("show"));
+    document.getElementById(`tab-${tab}`).classList.add("show");
+  });
+});
+
+function openModal(modal) {
+  modalBackdrop.classList.remove("hidden");
+  modal.classList.remove("hidden");
+}
+function closeModal(modal) {
+  modal.classList.add("hidden");
+  const anyOpen = !accountModal.classList.contains("hidden")
+    || !requestsModal.classList.contains("hidden")
+    || !adminModal.classList.contains("hidden");
+  if (!anyOpen) modalBackdrop.classList.add("hidden");
+}
+
+modalBackdrop.addEventListener("click", () => {
+  [accountModal, requestsModal, adminModal].forEach(m => m.classList.add("hidden"));
+  modalBackdrop.classList.add("hidden");
+});
+document.querySelectorAll("[data-close]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const id = btn.getAttribute("data-close");
+    closeModal(document.getElementById(id));
+  });
+});
+
+function persistAll() {
+  saveJSON(LS_KEYS.account, account);
+  saveJSON(LS_KEYS.wallet, wallet);
+  saveJSON(LS_KEYS.requests, requests);
+}
+function renderHeader() {
+  ignDisplay.textContent = account.ign ? account.ign : "—";
+  balanceDisplay.textContent = fmtMoney(wallet.balance);
+}
+function requireAccountOrOpen() {
+  if (!account.ign) {
+    openModal(accountModal);
+    accountIgn.focus();
+    return false;
+  }
+  return true;
+}
+
+// Account
+openAccountBtn.addEventListener("click", () => {
+  accountIgn.value = account.ign || "";
+  openModal(accountModal);
+});
+accountForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const ign = (accountIgn.value || "").trim();
+  if (!ign) return;
+  account.ign = ign;
+  persistAll();
+  renderHeader();
+  closeModal(accountModal);
+  withdrawIgn.value = ign;
+});
+
+// Requests
+function addRequest({ type, amount, note }) {
+  const req = {
+    id: uid(),
+    type,
+    ign: account.ign,
+    amount: Math.floor(Number(amount)),
+    note: (note || "").trim(),
+    status: "pending",
+    createdAt: nowISO(),
+  };
+  requests.unshift(req);
+  persistAll();
+  return req;
+}
+
+function escapeHtml(str){
+  return String(str)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+function badge(status){
+  const s = String(status || "").toLowerCase();
+  if (s === "completed") return `<span class="muted">completed</span>`;
+  if (s === "rejected") return `<span class="muted">rejected</span>`;
+  return `<span class="muted">pending</span>`;
+}
+
+function renderMyRequests() {
+  myRequestsTable.innerHTML = "";
+  const my = requests.filter(r => r.ign === account.ign);
+  for (const r of my) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${r.type}</td>
+      <td>${fmtMoney(r.amount)}</td>
+      <td>${badge(r.status)}</td>
+      <td>${new Date(r.createdAt).toLocaleString()}</td>
+      <td>${escapeHtml(r.note || "")}</td>
+    `;
+    myRequestsTable.appendChild(tr);
+  }
+}
+
+viewRequestsBtn.addEventListener("click", () => {
+  if (!requireAccountOrOpen()) return;
+  renderMyRequests();
+  openModal(requestsModal);
+});
+
+// Deposit
+depositForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (!requireAccountOrOpen()) return;
+  const amt = Math.floor(Number(depositAmount.value));
+  if (!Number.isFinite(amt) || amt <= 0) return;
+  addRequest({ type: "deposit", amount: amt, note: depositNote.value });
+  depositAmount.value = "";
+  depositNote.value = "";
+  alert("Deposit request submitted. Remember to pay in-game: /pay .dollaman7583 <amount>");
+});
+
+// Withdraw
+withdrawForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (!requireAccountOrOpen()) return;
+  const ign = (withdrawIgn.value || "").trim();
+  if (ign !== account.ign) {
+    alert("Your withdrawal IGN must match your account IGN.");
+    return;
+  }
+  const amt = Math.floor(Number(withdrawAmount.value));
+  if (!Number.isFinite(amt) || amt <= 0) return;
+  if (wallet.balance < amt) {
+    alert("Insufficient demo balance.");
+    return;
+  }
+  wallet.balance -= amt;
+  addRequest({ type: "withdraw", amount: amt, note: withdrawNote.value });
+  persistAll();
+  renderHeader();
+  withdrawAmount.value = "";
+  withdrawNote.value = "";
+  alert("Withdrawal request submitted. Processing is manual (instant to ~1 hour).");
+});
+
+// Test credits
+testCreditsBtn.addEventListener("click", () => {
+  if (!requireAccountOrOpen()) return;
+  wallet.balance += 1000;
+  persistAll();
+  renderHeader();
+});
+
+// Admin
+openAdminBtn.addEventListener("click", () => {
+  lockAdmin();
+  openModal(adminModal);
+});
+function lockAdmin() {
+  adminLocked.classList.remove("hidden");
+  adminUnlocked.classList.add("hidden");
+  adminPin.value = "";
+}
+function unlockAdmin() {
+  adminLocked.classList.add("hidden");
+  adminUnlocked.classList.remove("hidden");
+  renderAdminTable();
+}
+adminPinForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (adminPin.value === ADMIN_PIN) unlockAdmin();
+  else alert("Incorrect PIN.");
+});
+
+function filteredAdminRequests() {
+  const q = (adminSearch.value || "").trim().toLowerCase();
+  const f = adminFilter.value;
+  return requests.filter(r => {
+    const hay = `${r.id} ${r.type} ${r.ign} ${r.status} ${r.note}`.toLowerCase();
+    const matchQ = !q || hay.includes(q);
+    let matchF = true;
+    if (f === "deposit") matchF = r.type === "deposit";
+    else if (f === "withdraw") matchF = r.type === "withdraw";
+    else if (f === "pending") matchF = r.status === "pending";
+    else if (f === "completed") matchF = r.status === "completed";
+    else if (f === "rejected") matchF = r.status === "rejected";
+    return matchQ && matchF;
+  });
+}
+
+function renderAdminTable() {
+  adminTableBody.innerHTML = "";
+  const list = filteredAdminRequests();
+  for (const r of list) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><code>${r.id.slice(0,8)}</code></td>
+      <td>${r.type}</td>
+      <td>${escapeHtml(r.ign)}</td>
+      <td>${fmtMoney(r.amount)}</td>
+      <td>${escapeHtml(r.status)}</td>
+      <td>${new Date(r.createdAt).toLocaleString()}</td>
+      <td>${escapeHtml(r.note || "")}</td>
+      <td>
+        <button class="btn" data-act="complete" data-id="${r.id}">Complete</button>
+        <button class="btn" data-act="reject" data-id="${r.id}">Reject</button>
+      </td>
+    `;
+    adminTableBody.appendChild(tr);
+  }
+  adminTableBody.querySelectorAll("button[data-act]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-id");
+      const act = btn.getAttribute("data-act");
+      adminUpdate(id, act);
+    });
+  });
+}
+
+function adminUpdate(id, action) {
+  const idx = requests.findIndex(r => r.id === id);
+  if (idx === -1) return;
+  const r = requests[idx];
+
+  if (action === "complete") {
+    // Completing a deposit credits the demo balance.
+    if (r.type === "deposit" && r.status !== "completed") wallet.balance += r.amount;
+    r.status = "completed";
+  }
+  if (action === "reject") {
+    // Rejecting a withdraw refunds reserved demo balance.
+    if (r.type === "withdraw" && r.status !== "rejected") wallet.balance += r.amount;
+    r.status = "rejected";
+  }
+
+  persistAll();
+  renderHeader();
+  renderAdminTable();
+}
+
+adminSearch.addEventListener("input", renderAdminTable);
+adminFilter.addEventListener("change", renderAdminTable);
+
+adminExportBtn.addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(requests, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "udb-requests.json";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+// Games
+function canBet(amount) {
+  const a = Math.floor(Number(amount));
+  if (!Number.isFinite(a) || a <= 0) return false;
+  if (wallet.balance < a) return false;
+  return true;
+}
+function debit(amount) { wallet.balance -= Math.floor(Number(amount)); persistAll(); renderHeader(); }
+function credit(amount) { wallet.balance += Math.floor(Number(amount)); persistAll(); renderHeader(); }
+
+// Mines
+const minesGrid = document.getElementById("minesGrid");
+const minesBet = document.getElementById("minesBet");
+const minesCount = document.getElementById("minesCount");
+const minesStartBtn = document.getElementById("minesStartBtn");
+const minesCashoutBtn = document.getElementById("minesCashoutBtn");
+const minesStatus = document.getElementById("minesStatus");
+const minesReveals = document.getElementById("minesReveals");
+const minesMult = document.getElementById("minesMult");
+const minesPotential = document.getElementById("minesPotential");
+
+let minesState = null;
+
+function buildMinesGrid() {
+  minesGrid.innerHTML = "";
+  for (let i = 0; i < 25; i++) {
+    const btn = document.createElement("div");
+    btn.className = "tile";
+    btn.textContent = "•";
+    btn.dataset.idx = String(i);
+    btn.addEventListener("click", () => onMinesTile(i, btn));
+    minesGrid.appendChild(btn);
+  }
+}
+buildMinesGrid();
+
+function randomMineSet(mineCount) {
+  const set = new Set();
+  while (set.size < mineCount) set.add(Math.floor(Math.random() * 25));
+  return set;
+}
+function minesMultiplier(reveals, mineCount) {
+  const risk = mineCount / 25;
+  const base = 1 + reveals * (0.12 + risk * 0.55);
+  return Math.max(1, base);
+}
+function renderMinesHUD() {
+  if (!minesState || !minesState.active) {
+    minesReveals.textContent = "0";
+    minesMult.textContent = "1.00×";
+    minesPotential.textContent = "$0";
+    minesCashoutBtn.disabled = true;
+    return;
+  }
+  const reveals = minesState.revealed.size;
+  const mult = minesMultiplier(reveals, minesState.mines);
+  minesState.mult = mult;
+  minesReveals.textContent = String(reveals);
+  minesMult.textContent = `${mult.toFixed(2)}×`;
+  minesPotential.textContent = fmtMoney(Math.floor(minesState.bet * mult));
+  minesCashoutBtn.disabled = reveals === 0;
+}
+
+minesStartBtn.addEventListener("click", () => {
+  if (!requireAccountOrOpen()) return;
+  const bet = Math.floor(Number(minesBet.value));
+  const m = Math.floor(Number(minesCount.value));
+  if (!canBet(bet)) return alert("Insufficient balance for that bet.");
+
+  document.querySelectorAll(".tile").forEach(t => {
+    t.classList.remove("revealed", "safe", "mine");
+    t.textContent = "•";
+  });
+
+  debit(bet);
+  minesState = {
+    active: true, bet, mines: m,
+    mineSet: randomMineSet(m),
+    revealed: new Set(),
+    mult: 1
+  };
+  minesStatus.textContent = "Round started. Click tiles to reveal; cash out anytime.";
+  renderMinesHUD();
+});
+
+function endMinesRound(revealAll=false) {
+  if (!minesState) return;
+  if (revealAll) {
+    document.querySelectorAll(".tile").forEach(t => {
+      const idx = Number(t.dataset.idx);
+      if (minesState.mineSet.has(idx)) {
+        t.classList.add("revealed", "mine");
+        t.textContent = "💣";
+      } else if (minesState.revealed.has(idx)) {
+        t.classList.add("revealed", "safe");
+        t.textContent = "🍩";
+      }
+    });
+  }
+  minesState.active = false;
+  renderMinesHUD();
+}
+
+function onMinesTile(i, el) {
+  if (!minesState || !minesState.active) return;
+  if (minesState.revealed.has(i)) return;
+
+  if (minesState.mineSet.has(i)) {
+    el.classList.add("revealed", "mine");
+    el.textContent = "💣";
+    minesStatus.textContent = "Boom. Round over.";
+    endMinesRound(true);
+    return;
+  }
+  minesState.revealed.add(i);
+  el.classList.add("revealed", "safe");
+  el.textContent = "🍩";
+  renderMinesHUD();
+}
+
+minesCashoutBtn.addEventListener("click", () => {
+  if (!minesState || !minesState.active) return;
+  const payout = Math.floor(minesState.bet * minesState.mult);
+  credit(payout);
+  minesStatus.textContent = `Cashed out for ${fmtMoney(payout)}.`;
+  endMinesRound(false);
+});
+
+// Crash
+const crashBet = document.getElementById("crashBet");
+const crashAuto = document.getElementById("crashAuto");
+const crashStartBtn = document.getElementById("crashStartBtn");
+const crashCashoutBtn = document.getElementById("crashCashoutBtn");
+const crashMultEl = document.getElementById("crashMult");
+const crashStatus = document.getElementById("crashStatus");
+
+let crashState = null;
+
+function randomCrashPoint() {
+  const r = Math.random();
+  if (r < 0.65) return 1.0 + Math.random() * 1.2;
+  if (r < 0.90) return 2.2 + Math.random() * 2.8;
+  return 5.0 + Math.random() * 10.0;
+}
+function setCrashUI(mult, status) {
+  crashMultEl.textContent = `${mult.toFixed(2)}×`;
+  crashStatus.textContent = status;
+}
+
+crashStartBtn.addEventListener("click", () => {
+  if (!requireAccountOrOpen()) return;
+  const bet = Math.floor(Number(crashBet.value));
+  const auto = Number(crashAuto.value);
+  if (!canBet(bet)) return alert("Insufficient balance for that bet.");
+
+  debit(bet);
+  crashCashoutBtn.disabled = false;
+
+  crashState = {
+    active: true,
+    bet,
+    mult: 1.0,
+    targetCrash: randomCrashPoint(),
+    auto: Number.isFinite(auto) && auto >= 1.01 ? auto : null,
+    interval: null,
+  };
+
+  setCrashUI(1.0, "Running... cash out before it crashes.");
+
+  crashState.interval = setInterval(() => {
+    if (!crashState || !crashState.active) return;
+
+    crashState.mult *= 1.01 + (crashState.mult * 0.002);
+    const m = crashState.mult;
+
+    if (crashState.auto && m >= crashState.auto) {
+      doCrashCashout();
+      return;
+    }
+
+    if (m >= crashState.targetCrash) {
+      clearInterval(crashState.interval);
+      crashState.active = false;
+      crashCashoutBtn.disabled = true;
+      setCrashUI(crashState.targetCrash, "Crashed. Round over.");
+      return;
+    }
+    setCrashUI(m, "Running... cash out anytime.");
+  }, 80);
+});
+
+function doCrashCashout() {
+  if (!crashState || !crashState.active) return;
+  clearInterval(crashState.interval);
+  crashState.active = false;
+  crashCashoutBtn.disabled = true;
+  const payout = Math.floor(crashState.bet * crashState.mult);
+  credit(payout);
+  setCrashUI(crashState.mult, `Cashed out for ${fmtMoney(payout)}.`);
+}
+crashCashoutBtn.addEventListener("click", doCrashCashout);
+
+// Blackjack
+const bjBet = document.getElementById("bjBet");
+const bjDealBtn = document.getElementById("bjDealBtn");
+const bjHitBtn = document.getElementById("bjHitBtn");
+const bjStandBtn = document.getElementById("bjStandBtn");
+
+const bjDealerCards = document.getElementById("bjDealerCards");
+const bjPlayerCards = document.getElementById("bjPlayerCards");
+const bjDealerTotal = document.getElementById("bjDealerTotal");
+const bjPlayerTotal = document.getElementById("bjPlayerTotal");
+const bjResult = document.getElementById("bjResult");
+
+const BJ_SUITS = ["♠", "♥", "♦", "♣"];
+const BJ_RANKS = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+
+let bjState = null;
+
+function bjNewDeck() {
+  const deck = [];
+  for (const s of BJ_SUITS) for (const r of BJ_RANKS) deck.push({ r, s });
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  return deck;
+}
+function bjValue(card) {
+  if (card.r === "A") return 11;
+  if (["J","Q","K"].includes(card.r)) return 10;
+  return Number(card.r);
+}
+function bjHandTotal(hand) {
+  let total = hand.reduce((a,c)=>a + bjValue(c), 0);
+  let aces = hand.filter(c=>c.r==="A").length;
+  while (total > 21 && aces > 0) { total -= 10; aces--; }
+  return total;
+}
+function bjRender() {
+  if (!bjState) {
+    bjDealerCards.innerHTML = "";
+    bjPlayerCards.innerHTML = "";
+    bjDealerTotal.textContent = "—";
+    bjPlayerTotal.textContent = "—";
+    bjResult.textContent = "—";
+    return;
+  }
+  const dealer = bjState.dealer;
+  const player = bjState.player;
+
+  bjDealerCards.innerHTML = "";
+  dealer.forEach((c, idx) => {
+    const el = document.createElement("div");
+    el.className = "cardchip";
+    if (bjState.hideDealer && idx === 0) el.textContent = "??";
+    else el.textContent = `${c.r}${c.s}`;
+    bjDealerCards.appendChild(el);
+  });
+
+  bjPlayerCards.innerHTML = "";
+  player.forEach((c) => {
+    const el = document.createElement("div");
+    el.className = "cardchip";
+    el.textContent = `${c.r}${c.s}`;
+    bjPlayerCards.appendChild(el);
+  });
+
+  bjPlayerTotal.textContent = String(bjHandTotal(player));
+  bjDealerTotal.textContent = bjState.hideDealer ? "—" : String(bjHandTotal(dealer));
+}
+function bjEnd(result, payout) {
+  bjState.active = false;
+  bjState.hideDealer = false;
+  bjHitBtn.disabled = true;
+  bjStandBtn.disabled = true;
+  bjDealBtn.disabled = false;
+  bjRender();
+  if (payout > 0) credit(payout);
+  bjResult.textContent = result;
+}
+
+bjDealBtn.addEventListener("click", () => {
+  if (!requireAccountOrOpen()) return;
+  const bet = Math.floor(Number(bjBet.value));
+  if (!canBet(bet)) return alert("Insufficient balance for that bet.");
+
+  debit(bet);
+
+  bjState = {
+    deck: bjNewDeck(),
+    bet,
+    player: [],
+    dealer: [],
+    active: true,
+    hideDealer: true,
+  };
+
+  bjDealBtn.disabled = true;
+  bjHitBtn.disabled = false;
+  bjStandBtn.disabled = false;
+
+  bjState.player.push(bjState.deck.pop(), bjState.deck.pop());
+  bjState.dealer.push(bjState.deck.pop(), bjState.deck.pop());
+
+  bjResult.textContent = "Playing...";
+  bjRender();
+
+  const pTotal = bjHandTotal(bjState.player);
+  if (pTotal === 21) bjEnd("Blackjack! You win.", bjState.bet * 2);
+});
+
+bjHitBtn.addEventListener("click", () => {
+  if (!bjState || !bjState.active) return;
+  bjState.player.push(bjState.deck.pop());
+  bjRender();
+  const p = bjHandTotal(bjState.player);
+  if (p > 21) bjEnd("Bust. Dealer wins.", 0);
+});
+
+bjStandBtn.addEventListener("click", () => {
+  if (!bjState || !bjState.active) return;
+  bjState.hideDealer = false;
+
+  let d = bjHandTotal(bjState.dealer);
+  while (d < 17) {
+    bjState.dealer.push(bjState.deck.pop());
+    d = bjHandTotal(bjState.dealer);
+  }
+
+  const p = bjHandTotal(bjState.player);
+  bjRender();
+
+  if (d > 21) return bjEnd("Dealer busts. You win.", bjState.bet * 2);
+  if (p > d) return bjEnd("You win.", bjState.bet * 2);
+  if (p < d) return bjEnd("Dealer wins.", 0);
+  return bjEnd("Push (tie).", bjState.bet);
+});
+
+// Init
+function init() {
+  if (account.ign) withdrawIgn.value = account.ign;
+  renderHeader();
+  if (!account.ign) openModal(accountModal);
+  renderMinesHUD();
+  setCrashUI(1.0, "Start a round and cash out before it crashes.");
+  bjRender();
+}
+init();
+  </script>
+</body>
+</html>
